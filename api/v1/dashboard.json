@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T22:46:31.242Z",
+  "generated_at": "2026-12-04T02:01:26.984Z",
   "timezone": "UTC",
   "sdks": [
     {
@@ -762,20 +762,34 @@
         {
           "date": "2026-11-30",
           "count": 105
+        },
+        {
+          "date": "2026-12-01",
+          "count": 97
+        },
+        {
+          "date": "2026-12-02",
+          "count": 511
         }
       ],
       "totals": {
-        "all": 15666,
-        "last_7_days": 724,
-        "last_30_days": 4070
+        "all": 16274,
+        "last_7_days": 1129,
+        "last_30_days": 4371
       },
       "release": {
-        "tag": "v2.16.1",
-        "published_at": "2026-12-02T18:13:28Z",
-        "url": "https://github.com/AgoraIO/agora-agents-ts/releases/tag/v2.16.1",
-        "notes": "### Fixed\n\n- **ConvoAI tokens expired after 1 second with agora-token 2.0.7** — `agora-token` 2.0.7 changed `ConvoAITokenBuilder.buildToken` to `(appId, appCertificate, channelName, account, tokenExpire, privilegeExpire)`. `generateConvoAIToken` still passed the older role argument, so fresh installs signed tokens with `tokenExpire = 1` and ConvoAI REST calls failed with `401 TokenExpired`. The SDK now requires `agora-token` `^2.0.7` and uses the new signature."
+        "tag": "v2.16.0",
+        "published_at": "2026-12-03T07:05:52Z",
+        "url": "https://github.com/AgoraIO/agora-agents-ts/releases/tag/v2.16.0",
+        "notes": "### Added\n\n- **Gemini Live EAP models** — `GeminiLive` now supports `gemini-4-live` (`GeminiLiveModels.Live4`) and `gemini-4-live-translate` (`GeminiLiveModels.Live4Translate`). Model IDs are sent as written, without a `models/` prefix. They follow the GA Gemini 3.8 path exactly and send the same start body as `models/gemini-3.8-live` apart from the model, including `advanced_features.enable_mllm`, the default URL and `Puck` voice, and the SDK default `parameters.audio_scenario`. `Fola` is an accepted voice.\n- **`gemini-4-live` thinking level** — `gemini-4-live` accepts `thinkingLevel` (`low`, `medium`, `high`), sent as `mllm.params.thinking_level` exactly as for `models/gemini-3.8-live-extended-thinking`. Without a level the field is omitted.\n- **Gemini EAP routing** — Routing is chosen by model name only. Sessions using these models, including hand-written configs, use the preview endpoint with `agora-feature: gemini` for the full session lifecycle. Other Gemini Live models keep production routing.\n- `GEMINI_LIVE_MODEL_TABLE` maps each Gemini Live model to `{ preview, extendedThinking? }` and supports alias rows. It drives the Gemini 3.8 builder path, preview routing, and `GEMINI_EAP_MLLM_MODELS`.\n- `translateTo` and `echoTargetLanguage` send `params.translate_to` and `params.echo_target_language` whenever set. `gemini-4-live-translate` uses them.\n\n### Changed\n\n- The earlier Gemini Live EAP code-name model IDs are removed with no aliases. Use `gemini-4-live` or `gemini-4-live-translate`.\n- EAP preview routing now targets `https://us-west-1-preview.ai.agora.io/api/conversational-ai-agent`. The legacy `https://partner.ai.agora.io/preview/api/conversational-ai-agent` preview environment is deprecated.\n\n### Fixed\n\n- **MLLM metrics over RTM** — Every MLLM session (Gemini Live GA and EAP models, OpenAI Realtime, GPT Live, Azure OpenAI Realtime, Vertex AI, xAI Grok, Qwen Omni) now enables MLLM with `advanced_features.enable_mllm: true` and no longer sends `mllm.enable`. When `mllm.enable` was present in the start body, alone or together with `advanced_features.enable_mllm`, the backend never delivered RTM `message.metrics` (ttfb); audio and transcripts were unaffected, so the loss was silent. `enable_mllm` is merged with any caller `advanced_features` such as `enable_rtm` or `enable_tools`, and overrides a caller `enable_mllm: false` for MLLM sessions. A `mllm.enable` set by a custom vendor or hand-written config is dropped. Cascading ASR + LLM + TTS sessions never get `enable_mllm`. This is currently a known Conversational AI API bug, reported to the API team; the SDK may return to `mllm.enable` once it is fixed. Only Gemini Live was verified."
       },
       "releases": [
+        {
+          "tag": "v2.16.0",
+          "published_at": "2026-12-03T07:05:52Z",
+          "url": "https://github.com/AgoraIO/agora-agents-ts/releases/tag/v2.16.0",
+          "notes": "### Added\n\n- **Gemini Live EAP models** — `GeminiLive` now supports `gemini-4-live` (`GeminiLiveModels.Live4`) and `gemini-4-live-translate` (`GeminiLiveModels.Live4Translate`). Model IDs are sent as written, without a `models/` prefix. They follow the GA Gemini 3.8 path exactly and send the same start body as `models/gemini-3.8-live` apart from the model, including `advanced_features.enable_mllm`, the default URL and `Puck` voice, and the SDK default `parameters.audio_scenario`. `Fola` is an accepted voice.\n- **`gemini-4-live` thinking level** — `gemini-4-live` accepts `thinkingLevel` (`low`, `medium`, `high`), sent as `mllm.params.thinking_level` exactly as for `models/gemini-3.8-live-extended-thinking`. Without a level the field is omitted.\n- **Gemini EAP routing** — Routing is chosen by model name only. Sessions using these models, including hand-written configs, use the preview endpoint with `agora-feature: gemini` for the full session lifecycle. Other Gemini Live models keep production routing.\n- `GEMINI_LIVE_MODEL_TABLE` maps each Gemini Live model to `{ preview, extendedThinking? }` and supports alias rows. It drives the Gemini 3.8 builder path, preview routing, and `GEMINI_EAP_MLLM_MODELS`.\n- `translateTo` and `echoTargetLanguage` send `params.translate_to` and `params.echo_target_language` whenever set. `gemini-4-live-translate` uses them.\n\n### Changed\n\n- The earlier Gemini Live EAP code-name model IDs are removed with no aliases. Use `gemini-4-live` or `gemini-4-live-translate`.\n- EAP preview routing now targets `https://us-west-1-preview.ai.agora.io/api/conversational-ai-agent`. The legacy `https://partner.ai.agora.io/preview/api/conversational-ai-agent` preview environment is deprecated.\n\n### Fixed\n\n- **MLLM metrics over RTM** — Every MLLM session (Gemini Live GA and EAP models, OpenAI Realtime, GPT Live, Azure OpenAI Realtime, Vertex AI, xAI Grok, Qwen Omni) now enables MLLM with `advanced_features.enable_mllm: true` and no longer sends `mllm.enable`. When `mllm.enable` was present in the start body, alone or together with `advanced_features.enable_mllm`, the backend never delivered RTM `message.metrics` (ttfb); audio and transcripts were unaffected, so the loss was silent. `enable_mllm` is merged with any caller `advanced_features` such as `enable_rtm` or `enable_tools`, and overrides a caller `enable_mllm: false` for MLLM sessions. A `mllm.enable` set by a custom vendor or hand-written config is dropped. Cascading ASR + LLM + TTS sessions never get `enable_mllm`. This is currently a known Conversational AI API bug, reported to the API team; the SDK may return to `mllm.enable` once it is fixed. Only Gemini Live was verified."
+        },
         {
           "tag": "v2.16.1",
           "published_at": "2026-12-02T18:13:28Z",
@@ -787,12 +801,6 @@
           "published_at": "2026-11-19T09:28:59Z",
           "url": "https://github.com/AgoraIO/agora-agents-ts/releases/tag/v2.15.0",
           "notes": "### Breaking Changes\n\n- **Hume TTS support removed** — Hume retired its legacy TTS API on 2026-11-13. As a result, Agents SDK removes support for Hume TTS in AgentKit. Applications using Hume TTS must migrate to another supported TTS provider.\n\n### Added\n\n- **ElevenLabs ASR** — Added the global `ElevenLabsSTT` provider with typed API keys and additional parameters for Engine v2.16.\n- **Fish Audio ASR** — Added the global `FishAudioSTT` provider with typed API keys and additional parameters.\n- **Qwen ASR** — Added the mainland China `QwenSTT` provider with typed options and regional scope checks. Generated ASR types and public exports support all three providers. Recognition language follows the agent's turn-detection configuration.\n\n### Fixed\n\n- **Multi-language turn detection** — `turnDetection.language` rejected multiple languages, although the API supports them. It now accepts one language or a non-empty list, such as `[\"en-US\", \"es-ES\"]`. AgentKit sends a list to `asr.language` and `turn_detection.language` as a comma-separated string, without duplicates. When the list has more than one language and `config.end_of_speech.mode` is unset, AgentKit sends `end_of_speech.mode: \"vad\"`. New exported types: `TurnDetectionLanguages` and `SemanticEndOfSpeechLanguage`.\n- **Semantic end-of-speech languages** — Semantic end of speech supports one English or Chinese language only (`en-US`, `en-IN`, `zh-CN`, `zh-HK`, `zh-TW`). With a list or any other language, the service silently used VAD instead, so the setting had no effect. TypeScript now reports these configs as compile errors, and AgentKit throws at runtime. Use one English or Chinese language, or set `end_of_speech.mode: \"vad\"`."
-        },
-        {
-          "tag": "v2.14.0",
-          "published_at": "2026-11-15T12:34:10Z",
-          "url": "https://github.com/AgoraIO/agora-agents-ts/releases/tag/v2.14.0",
-          "notes": "### Added\n\n- **Soniox TTS** — Added the global `SonioxTTS` AgentKit provider with typed streaming speech options, speed validation, additional parameters, and skip patterns. Only `apiKey` is required; omitted options use provider defaults.\n- **MiniMax Duplex TTS** — Added the mainland China `MiniMaxDuplexTTS` provider with typed voice, audio, pronunciation, and voice modification settings. BYOK credentials, a model, and `voiceSetting.voice_id` are required; fractional voice multipliers and explicit `false` values are preserved.\n- **StepFun ASR** — Added the mainland China `StepFunSTT` provider with `apiKey` and additional parameters. Generated ASR/TTS types and public exports support all three new providers.\n\n### Changed\n\n- **Avatar sample-rate validation** — MiniMax Duplex sessions now validate the nested `audio_setting.sample_rate` against avatar requirements."
         }
       ]
     },
@@ -808,14 +816,6 @@
       "repository_url": "https://github.com/AgoraIO/agora-agents-python",
       "data_source_url": "https://pepy.tech/projects/agora-agents",
       "daily": [
-        {
-          "date": "2026-09-03",
-          "count": 446
-        },
-        {
-          "date": "2026-09-04",
-          "count": 385
-        },
         {
           "date": "2026-09-05",
           "count": 396
@@ -1167,12 +1167,16 @@
         {
           "date": "2026-12-01",
           "count": 514
+        },
+        {
+          "date": "2026-12-02",
+          "count": 1247
         }
       ],
       "totals": {
-        "all": 86390,
-        "last_7_days": 2766,
-        "last_30_days": 11627
+        "all": 87637,
+        "last_7_days": 3700,
+        "last_30_days": 12309
       },
       "release": {
         "tag": "v2.16.0",
@@ -1660,14 +1664,22 @@
         {
           "date": "2026-11-30",
           "count": 33
+        },
+        {
+          "date": "2026-12-01",
+          "count": 18
+        },
+        {
+          "date": "2026-12-02",
+          "count": 64
         }
       ],
       "totals": {
-        "all": 4054,
-        "last_7_days": 133,
-        "last_30_days": 1175
+        "all": 4136,
+        "last_7_days": 184,
+        "last_30_days": 1226
       },
-      "unique_cloners_14_days": 150,
+      "unique_cloners_14_days": 171,
       "release": {
         "tag": "v2.16.0",
         "published_at": "2026-12-02T17:31:32Z",
