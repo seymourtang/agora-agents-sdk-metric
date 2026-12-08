@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T09:53:16.728Z",
+  "generated_at": "2026-12-08T11:53:43.991Z",
   "timezone": "UTC",
   "sdks": [
     {
@@ -593,7 +593,7 @@
         },
         {
           "date": "2026-10-19",
-          "count": 0
+          "count": 222
         },
         {
           "date": "2026-10-20",
@@ -782,12 +782,16 @@
         {
           "date": "2026-12-05",
           "count": 131
+        },
+        {
+          "date": "2026-12-06",
+          "count": 42
         }
       ],
       "totals": {
-        "all": 16795,
-        "last_7_days": 1317,
-        "last_30_days": 4476
+        "all": 17059,
+        "last_7_days": 1276,
+        "last_30_days": 4121
       },
       "release": {
         "tag": "v2.16.0",
@@ -828,10 +832,6 @@
       "repository_url": "https://github.com/AgoraIO/agora-agents-python",
       "data_source_url": "https://pepy.tech/projects/agora-agents",
       "daily": [
-        {
-          "date": "2026-09-08",
-          "count": 347
-        },
         {
           "date": "2026-09-09",
           "count": 354
@@ -1187,12 +1187,16 @@
         {
           "date": "2026-12-06",
           "count": 234
+        },
+        {
+          "date": "2026-12-07",
+          "count": 269
         }
       ],
       "totals": {
-        "all": 89236,
-        "last_7_days": 3561,
-        "last_30_days": 11738
+        "all": 89505,
+        "last_7_days": 3629,
+        "last_30_days": 11589
       },
       "release": {
         "tag": "v2.16.0",
@@ -1704,14 +1708,18 @@
         {
           "date": "2026-12-06",
           "count": 44
+        },
+        {
+          "date": "2026-12-07",
+          "count": 15
         }
       ],
       "totals": {
-        "all": 4607,
-        "last_7_days": 586,
-        "last_30_days": 1533
+        "all": 4622,
+        "last_7_days": 568,
+        "last_30_days": 1499
       },
-      "unique_cloners_14_days": 220,
+      "unique_cloners_14_days": 222,
       "release": {
         "tag": "v2.16.0",
         "published_at": "2026-12-02T17:31:32Z",
