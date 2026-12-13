@@ -3,7 +3,7 @@
   "provider": "github",
   "repository": "AgoraIO/agora-agents-go",
   "metric": "clones",
-  "collected_at": "2026-12-12T15:37:59Z",
+  "collected_at": "2026-12-13T14:29:09Z",
   "window_days": 14,
   "count": 1005,
   "uniques": 392,
