@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T07:18:01.792Z",
+  "generated_at": "2026-12-24T07:28:23.813Z",
   "timezone": "UTC",
   "sdks": [
     {
@@ -846,12 +846,16 @@
         {
           "date": "2026-12-21",
           "count": 437
+        },
+        {
+          "date": "2026-12-22",
+          "count": 388
         }
       ],
       "totals": {
-        "all": 20530,
-        "last_7_days": 2059,
-        "last_30_days": 5216
+        "all": 20918,
+        "last_7_days": 2018,
+        "last_30_days": 5520
       },
       "release": {
         "tag": "v3.0.0",
@@ -892,10 +896,6 @@
       "repository_url": "https://github.com/AgoraIO/agora-agents-python",
       "data_source_url": "https://pepy.tech/projects/agora-agents",
       "daily": [
-        {
-          "date": "2026-09-24",
-          "count": 634
-        },
         {
           "date": "2026-09-25",
           "count": 457
@@ -1251,12 +1251,16 @@
         {
           "date": "2026-12-22",
           "count": 1470
+        },
+        {
+          "date": "2026-12-23",
+          "count": 505
         }
       ],
       "totals": {
-        "all": 101564,
-        "last_7_days": 6892,
-        "last_30_days": 18367
+        "all": 102069,
+        "last_7_days": 5990,
+        "last_30_days": 18709
       },
       "release": {
         "tag": "v3.0.0-beta.1",
