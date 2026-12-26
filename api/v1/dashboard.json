@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T07:42:12.408Z",
+  "generated_at": "2026-12-26T07:19:25.681Z",
   "timezone": "UTC",
   "sdks": [
     {
@@ -854,12 +854,16 @@
         {
           "date": "2026-12-23",
           "count": 140
+        },
+        {
+          "date": "2026-12-24",
+          "count": 98
         }
       ],
       "totals": {
-        "all": 21058,
-        "last_7_days": 1855,
-        "last_30_days": 5587
+        "all": 21156,
+        "last_7_days": 1576,
+        "last_30_days": 5548
       },
       "release": {
         "tag": "v3.0.0",
@@ -900,10 +904,6 @@
       "repository_url": "https://github.com/AgoraIO/agora-agents-python",
       "data_source_url": "https://pepy.tech/projects/agora-agents",
       "daily": [
-        {
-          "date": "2026-09-26",
-          "count": 431
-        },
         {
           "date": "2026-09-27",
           "count": 515
@@ -1259,12 +1259,16 @@
         {
           "date": "2026-12-24",
           "count": 359
+        },
+        {
+          "date": "2026-12-25",
+          "count": 440
         }
       ],
       "totals": {
-        "all": 102428,
-        "last_7_days": 5058,
-        "last_30_days": 18804
+        "all": 102868,
+        "last_7_days": 4634,
+        "last_30_days": 18931
       },
       "release": {
         "tag": "v3.0.0-beta.1",
@@ -1840,14 +1844,26 @@
         {
           "date": "2026-12-22",
           "count": 146
+        },
+        {
+          "date": "2026-12-23",
+          "count": 176
+        },
+        {
+          "date": "2026-12-24",
+          "count": 276
+        },
+        {
+          "date": "2026-12-25",
+          "count": 117
         }
       ],
       "totals": {
-        "all": 6688,
-        "last_7_days": 1382,
-        "last_30_days": 3036
+        "all": 7257,
+        "last_7_days": 1306,
+        "last_30_days": 3305
       },
-      "unique_cloners_14_days": 572,
+      "unique_cloners_14_days": 553,
       "release": {
         "tag": "v3.0.0",
         "published_at": "2026-12-21T23:35:11Z",
