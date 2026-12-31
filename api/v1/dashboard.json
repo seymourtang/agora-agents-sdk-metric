@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T07:58:21.595Z",
+  "generated_at": "2026-12-31T07:58:43.653Z",
   "timezone": "UTC",
   "sdks": [
     {
@@ -874,12 +874,16 @@
         {
           "date": "2026-12-28",
           "count": 136
+        },
+        {
+          "date": "2026-12-29",
+          "count": 117
         }
       ],
       "totals": {
-        "all": 21489,
-        "last_7_days": 959,
-        "last_30_days": 5482
+        "all": 21606,
+        "last_7_days": 688,
+        "last_30_days": 5516
       },
       "release": {
         "tag": "v3.0.0",
@@ -1279,12 +1283,16 @@
         {
           "date": "2026-12-29",
           "count": 732
+        },
+        {
+          "date": "2026-12-30",
+          "count": 390
         }
       ],
       "totals": {
-        "all": 104677,
-        "last_7_days": 3113,
-        "last_30_days": 19002
+        "all": 105067,
+        "last_7_days": 2998,
+        "last_30_days": 19191
       },
       "release": {
         "tag": "v3.0.0-beta.1",
@@ -1888,14 +1896,18 @@
         {
           "date": "2026-12-29",
           "count": 89
+        },
+        {
+          "date": "2026-12-30",
+          "count": 20
         }
       ],
       "totals": {
-        "all": 7614,
-        "last_7_days": 926,
-        "last_30_days": 3593
+        "all": 7634,
+        "last_7_days": 770,
+        "last_30_days": 3580
       },
-      "unique_cloners_14_days": 556,
+      "unique_cloners_14_days": 534,
       "release": {
         "tag": "v3.0.0",
         "published_at": "2026-12-21T23:35:11Z",
